@@ -1,0 +1,26 @@
+{
+  "short_name": "ByondIntima",
+  "name": "Byond Intima - חוויות זוגיות מודרכות",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#110E0D",
+  "background_color": "#110E0D"
+}
