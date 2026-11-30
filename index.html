@@ -7,7 +7,7 @@
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Byond Intima - המקום שלכם לחוויות זוגיות מעמיקות, דייטים יצירתיים וחיבור רגשי חזק יותר. גלו עולם של השראה לזוגיות מודרנית." />
     <meta name="keywords" content="זוגיות, דייטים, חוויות זוגיות, חיבור רגשי, אינטימיות, ייעוץ זוגי, משחקים לזוגות, פיתוח זוגי" />
-    
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://byondintima-d1d4e.web.app" />
@@ -50,9 +50,88 @@
     <link rel="modulepreload" crossorigin href="/assets/motion-CYwYdjrI.js">
     <link rel="modulepreload" crossorigin href="/assets/firebase-QcD5Qcn5.js">
     <link rel="stylesheet" crossorigin href="/assets/index-D7UW5Ltp.css">
+
+    <style>
+      #silvester-banner {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 99999;
+        background: linear-gradient(135deg, #0D0509 0%, #1a0c12 50%, #0D0509 100%);
+        border-bottom: 1px solid rgba(201,169,110,.35);
+        font-family: 'Frank Ruhl Libre', 'Heebo', sans-serif;
+        direction: rtl; overflow: hidden;
+      }
+      #silvester-banner::after {
+        content: ''; position: absolute; inset: 0; pointer-events: none;
+        background: linear-gradient(90deg, transparent, rgba(201,169,110,.07), transparent);
+        animation: sv-shine 3s ease-in-out infinite;
+      }
+      @keyframes sv-shine { 0%,100%{opacity:0} 50%{opacity:1} }
+      #sv-inner {
+        max-width: 1100px; margin: 0 auto;
+        display: flex; align-items: center; justify-content: center;
+        gap: clamp(8px,1.5vw,16px); padding: 11px 48px 11px 16px;
+        flex-wrap: wrap; position: relative; z-index: 1;
+      }
+      .sv-sparks { font-size: .85rem; color: #C9A96E; opacity: .7; letter-spacing: .15em; }
+      .sv-title {
+        font-size: clamp(.62rem, 1.1vw, .78rem); letter-spacing: .32em;
+        text-transform: uppercase; font-weight: 400; white-space: nowrap;
+        background: linear-gradient(90deg, #E8D5B0, #C9A96E, #E8D5B0);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      }
+      .sv-sep { width: 1px; height: 16px; background: rgba(201,169,110,.3); flex-shrink: 0; }
+      .sv-text {
+        font-size: clamp(.78rem, 1.15vw, .95rem); color: #E8D5B0;
+        font-weight: 300; letter-spacing: .03em; opacity: .9; white-space: nowrap;
+      }
+      .sv-cta {
+        font-size: clamp(.55rem, .8vw, .68rem); letter-spacing: .18em;
+        color: #110E0D; font-weight: 500; text-transform: uppercase;
+        background: linear-gradient(135deg, #E8D5B0, #C9A96E);
+        border-radius: 20px; padding: 5px 16px; white-space: nowrap;
+        text-decoration: none; display: inline-block;
+        box-shadow: 0 2px 14px rgba(201,169,110,.3);
+        transition: box-shadow .2s, transform .2s;
+      }
+      .sv-cta:hover { box-shadow: 0 4px 20px rgba(201,169,110,.5); transform: translateY(-1px); }
+      #sv-close {
+        position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+        background: none; border: none; cursor: pointer;
+        color: rgba(201,169,110,.4); font-size: .9rem; line-height: 1;
+        transition: color .2s; padding: 4px 6px;
+      }
+      #sv-close:hover { color: #C9A96E; }
+      #root { padding-top: var(--banner-h, 44px); }
+    </style>
   </head>
   <body style="background:#110E0D">
-    <div id="root"></div>
+
+    <!-- Silvester / New Year Promo Banner -->
+    <div id="silvester-banner">
+      <div id="sv-inner">
+        <span class="sv-sparks">✦ ✦</span>
+        <span class="sv-title">מבצע סילבסטר</span>
+        <div class="sv-sep"></div>
+        <span class="sv-text">שנה אזרחית שמחה — מארזי הזוגות שלנו במחיר מיוחד</span>
+        <div class="sv-sep"></div>
+        <a class="sv-cta" href="#packages">לרכישה ←</a>
+        <span class="sv-sparks">✦ ✦</span>
+      </div>
+      <button id="sv-close" onclick="(function(){var b=document.getElementById('silvester-banner');b.style.display='none';document.getElementById('root').style.paddingTop='0';})()" aria-label="סגור">✕</button>
+    </div>
+
+    <div id="root"></div>
+
+    <script>
+      (function(){
+        var b = document.getElementById('silvester-banner');
+        if (b) document.documentElement.style.setProperty('--banner-h', b.offsetHeight + 'px');
+        window.addEventListener('resize', function(){
+          var bb = document.getElementById('silvester-banner');
+          if (bb && bb.style.display !== 'none')
+            document.documentElement.style.setProperty('--banner-h', bb.offsetHeight + 'px');
+        });
+      })();
+    </script>
+
   </body>
 </html>
-
