@@ -388,9 +388,71 @@ html,body{width:100%;min-height:100%;background:#080507;font-family:'Heebo',sans
 .bp-tiny{font-family:'Cinzel',serif;font-size:clamp(.1rem,.25vw,.28rem);letter-spacing:.08em;position:relative;z-index:2;opacity:.5;}
 .bp-surprise .bp-tiny{color:var(--gold);}
 .bp-intimacy .bp-tiny{color:#D4789A;}
+
+/* ── SILVESTER PROMO BANNER ── */
+.promo-banner{
+  width:100%;background:linear-gradient(135deg,#0D0509 0%,#1A0A10 40%,#0D0509 100%);
+  border-bottom:1px solid rgba(201,169,110,.3);
+  position:relative;overflow:hidden;
+  padding:0;
+}
+.promo-banner::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(201,169,110,.06) 50%,transparent 100%);
+  animation:promShimmer 3s ease-in-out infinite;
+}
+@keyframes promShimmer{0%,100%{opacity:0}50%{opacity:1}}
+.promo-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(8px,2vw,24px);padding:10px 48px 10px 16px;
+  flex-wrap:wrap;position:relative;z-index:1;
+}
+.promo-stars{font-size:.85rem;color:var(--gold);opacity:.7;letter-spacing:.2em;}
+.promo-label{
+  font-family:'Cinzel',serif;font-size:clamp(.55rem,.9vw,.72rem);
+  letter-spacing:.35em;text-transform:uppercase;font-weight:300;
+  background:linear-gradient(90deg,var(--gold-lt),var(--gold),var(--gold-lt));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  white-space:nowrap;
+}
+.promo-sep{width:1px;height:16px;background:rgba(201,169,110,.3);flex-shrink:0;}
+.promo-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(.75rem,1.1vw,.92rem);color:var(--gold-lt);letter-spacing:.04em;
+  opacity:.9;white-space:nowrap;
+}
+.promo-badge{
+  font-family:'Cinzel',serif;font-size:clamp(.5rem,.75vw,.65rem);
+  letter-spacing:.18em;color:var(--black);font-weight:400;
+  background:linear-gradient(135deg,var(--gold-lt),var(--gold));
+  border-radius:20px;padding:4px 14px;white-space:nowrap;
+  box-shadow:0 2px 12px rgba(201,169,110,.25);
+}
+.promo-close{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;
+  color:rgba(201,169,110,.35);font-size:.85rem;line-height:1;
+  transition:color .2s;padding:4px;
+}
+.promo-close:hover{color:var(--gold);}
 </style>
 </head>
 <body>
+
+<!-- Silvester Promo Banner -->
+<div class="promo-banner" id="promoBanner">
+  <div class="promo-inner">
+    <span class="promo-stars">✦ ✦</span>
+    <span class="promo-label">מבצע סילבסטר</span>
+    <div class="promo-sep"></div>
+    <span class="promo-text">שנה אזרחית שמחה — מארזי הזוגות שלנו במחיר מיוחד</span>
+    <div class="promo-sep"></div>
+    <span class="promo-badge">לרכישה ←</span>
+    <span class="promo-stars">✦ ✦</span>
+  </div>
+  <button class="promo-close" onclick="document.getElementById('promoBanner').style.display='none'" aria-label="סגור">✕</button>
+</div>
 
 <div class="game-wrap">
 
