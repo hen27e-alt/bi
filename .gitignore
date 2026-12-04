@@ -1,0 +1,12 @@
+# SQLite databases
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+
+# Data dirs
+data/
